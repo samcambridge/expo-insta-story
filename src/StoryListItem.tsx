@@ -225,10 +225,8 @@ export const StoryListItem = ({
     data.map((x) => (x.finish = 0));
     setContent(data);
     progress.setValue(0);
-    if (currentPage == index) {
-      if (onFinish) {
-        onFinish(state);
-      }
+    if (onFinish) {
+      onFinish(state);
     }
   }
 
