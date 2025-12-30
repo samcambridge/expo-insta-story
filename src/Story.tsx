@@ -7,7 +7,7 @@ import {
   Text,
   ActivityIndicator,
 } from 'react-native';
-import Modal from 'react-native-modalbox';
+import Modal from 'react-native-modal';
 
 import StoryListItem from './StoryListItem';
 import StoryCircleListView from './StoryCircleListView';
@@ -214,24 +214,28 @@ export const Story = ({
       </View>
 
       <Modal
-        onOpened={() => {
+        isVisible={isModalOpen}
+        onModalShow={() => {
           setShowLoading(false);
           cube.current?.setCurrentPage(currentStory);
         }}
-        style={styles.modal}
-        isOpen={isModalOpen}
-        onClosed={() => {
+        onModalHide={() => {
           setIsModalOpen(false);
           setShowLoading(true);
         }}
-        position="center"
-        swipeToClose
-        swipeArea={250}
-        backButtonClose
+        onSwipeComplete={() => setIsModalOpen(false)}
+        swipeDirection="down"
+        swipeThreshold={250}
+        onBackButtonPress={() => setIsModalOpen(false)}
+        style={styles.modal}
         coverScreen={true}
+        useNativeDriver={true}
+        hideModalContentWhileAnimating={true}
       >
-        {showLoading && renderLoading()}
-        {renderCube()}
+        <View style={styles.modalContent}>
+          {showLoading && renderLoading()}
+          {renderCube()}
+        </View>
       </Modal>
     </Fragment>
   );
@@ -239,6 +243,9 @@ export const Story = ({
 
 const styles = StyleSheet.create({
   modal: {
+    margin: 0,
+  },
+  modalContent: {
     flex: 1,
     height,
     width,
